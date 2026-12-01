@@ -1,0 +1,157 @@
+:root {
+  --ink: #1c2b33;
+  --ink-2: #56666f;
+  --line: #dde3e5;
+  --paper: #ffffff;
+  --wash: #f2f5f4;
+  --pine: #17694f;
+  --pine-deep: #0f533e;
+  --on-pine: #ffffff;
+  --marker: #ffe45c;
+  --marker-ink: #1c2b33;
+  --high: #bf3b2b;
+  --medium: #b9770e;
+  --low: #6e7e87;
+  --amber-wash: #fdf3dc;
+
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e4ebee;
+    --ink-2: #9cadb5;
+    --line: #2d3c44;
+    --paper: #172126;
+    --wash: #11191d;
+    --pine: #3aa57e;
+    --pine-deep: #52bb93;
+    --on-pine: #0b1a14;
+    --marker: #e9d03c;
+    --high: #f07a68;
+    --medium: #e3a63c;
+    --low: #93a4ac;
+    --amber-wash: #2e2614;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pine);
+  color: var(--on-pine);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--pine-deep);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-quiet:hover {
+  border-color: var(--pine);
+  color: var(--pine);
+}
+
+.field {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.field:focus {
+  border-color: var(--pine);
+  outline: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-have {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--marker-ink);
+  background: linear-gradient(100deg, transparent 0 2%, var(--marker) 4% 94%, transparent 97%) 0 60% / 100% 78%
+    no-repeat;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pine);
+}

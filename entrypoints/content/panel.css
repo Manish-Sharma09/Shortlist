@@ -1,0 +1,483 @@
+/* Lives inside a shadow root, so none of this leaks into LinkedIn or Naukri (and vice versa).
+   Pixel units on purpose: rem would follow the host site's root font size. */
+
+.sl {
+  --ink: #1c2b33;
+  --ink-2: #56666f;
+  --line: #dde3e5;
+  --paper: #ffffff;
+  --wash: #f2f5f4;
+  --pine: #17694f;
+  --pine-deep: #0f533e;
+  --on-pine: #ffffff;
+  --marker: #ffe45c;
+  --marker-ink: #1c2b33;
+  --high: #bf3b2b;
+  --medium: #b9770e;
+  --low: #6e7e87;
+  --shadow: 0 18px 48px rgba(18, 38, 46, 0.2), 0 2px 6px rgba(18, 38, 46, 0.08);
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sl {
+    --ink: #e4ebee;
+    --ink-2: #9cadb5;
+    --line: #304048;
+    --paper: #172126;
+    --wash: #1e2a30;
+    --pine: #3aa57e;
+    --pine-deep: #52bb93;
+    --on-pine: #0b1a14;
+    --marker: #e9d03c;
+    --high: #f07a68;
+    --medium: #e3a63c;
+    --low: #93a4ac;
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.sl *,
+.sl *::before,
+.sl *::after {
+  box-sizing: border-box;
+}
+
+:where(.sl) :where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+.sl :focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+/* Launcher: a tab clipped to the right edge of the window. */
+.sl-tab {
+  position: fixed;
+  z-index: 2147483000;
+  top: 38vh;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 46px;
+  padding: 10px 6px 10px 8px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: var(--pine);
+  color: var(--on-pine);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: padding-right 120ms ease;
+}
+
+.sl-tab:hover {
+  padding-right: 10px;
+}
+
+.sl-tab[data-open='true'] {
+  background: var(--pine-deep);
+}
+
+.sl-tab-score {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-tab-saved {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.sl-tab-alert {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--high);
+  box-shadow: 0 0 0 2px var(--pine);
+}
+
+/* Panel */
+.sl-panel {
+  position: fixed;
+  z-index: 2147483001;
+  top: 72px;
+  right: 58px;
+  display: flex;
+  flex-direction: column;
+  width: 368px;
+  max-width: calc(100vw - 72px);
+  max-height: calc(100vh - 96px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: sl-in 160ms ease-out;
+}
+
+@keyframes sl-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-panel {
+    animation: none;
+  }
+  .sl-tab {
+    transition: none;
+  }
+}
+
+.sl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pine);
+}
+
+.sl-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.sl-close:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.sl-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sl-pad {
+  padding: 16px;
+}
+
+.sl-stack {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.sl-stack p {
+  margin: 0;
+}
+
+.sl-muted {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* Job header */
+.sl-job {
+  padding: 14px 16px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sl-title,
+.sl-company {
+  display: block;
+  width: 100%;
+  margin: 0 0 0 -6px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  text-overflow: ellipsis;
+}
+
+.sl-title {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  width: calc(100% + 6px);
+}
+
+.sl-company {
+  width: calc(100% + 6px);
+  color: var(--ink-2);
+}
+
+.sl-title:not([readonly]):hover,
+.sl-company:not([readonly]):hover {
+  border-color: var(--line);
+}
+
+.sl-title:not([readonly]):focus,
+.sl-company:not([readonly]):focus {
+  border-color: var(--pine);
+  outline: none;
+  background: var(--paper);
+}
+
+.sl-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.sl-source {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sl-twin {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--wash);
+  font-size: 12.5px;
+}
+
+/* Sections */
+.sl-section {
+  padding: 14px 16px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sl-section:last-child {
+  border-bottom: 0;
+}
+
+.sl-h {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.sl-sub {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Score */
+.sl-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sl-score-num {
+  font-size: 44px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-score-pct {
+  font-size: 22px;
+  font-weight: 600;
+  margin-left: 1px;
+}
+
+.sl-score[data-tone='good'] .sl-score-num {
+  color: var(--pine);
+}
+.sl-score[data-tone='fair'] .sl-score-num {
+  color: var(--medium);
+}
+.sl-score[data-tone='weak'] .sl-score-num {
+  color: var(--high);
+}
+
+.sl-score-label {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  max-width: 24ch;
+}
+
+/* Skill chips. Matched skills get a highlighter stroke: the visual signature. */
+.sl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-chip {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+}
+
+.sl-chip.is-have {
+  border-color: transparent;
+  color: var(--marker-ink);
+  background:
+    linear-gradient(100deg, transparent 0 2%, var(--marker) 4% 94%, transparent 97%) 0 60% / 100% 78% no-repeat;
+}
+
+.sl-chip.is-missing {
+  border-style: dashed;
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+.sl-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* Flags */
+.sl-flags {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-section .sl-h + .sl-flags {
+  margin-top: 0;
+}
+
+.sl-flag {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.sl-flag::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--low);
+}
+
+.sl-flag.is-high::before {
+  background: var(--high);
+}
+.sl-flag.is-medium::before {
+  background: var(--medium);
+}
+
+.sl-ok {
+  margin: 0;
+  color: var(--pine);
+  font-weight: 500;
+}
+
+/* Footer */
+.sl-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.sl-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pine);
+  color: var(--on-pine);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sl-btn:hover:not(:disabled) {
+  background: var(--pine-deep);
+}
+
+.sl-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sl-btn-quiet {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sl-btn-quiet:hover {
+  border-color: var(--pine);
+  color: var(--pine);
+}
+
+.sl-auto {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.sl-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sl-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.sl-status select {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
